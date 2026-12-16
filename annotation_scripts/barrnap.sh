@@ -3,26 +3,18 @@
 #SBATCH --partition=k2-lowpri,k2-bioinf
 #SBATCH --mail-user=ldillon05@qub.ac.uk
 #SBATCH --mem=50G
+#SBATCH --cpus-per-task=16
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --error=barrnap_mising-%A-%a.err
-#SBATCH --job-name=barrnap_missing
+#SBATCH --error=barrnap_NEW-%A-%a.err
+#SBATCH --job-name=barrnap_NEW
 
-source activate /mnt/scratch2/igfs-anaconda/conda-envs/barrnap_0.9
+source activate /mnt/scratch2/igfs-anaconda/conda-envs/barrnap_v1.10.5
 
 
-for i in $(cat genomes_skder_final_without_extension.txt); do
-    bac_out="dereplicated_results/barrnap/${i}.16S.fa"
-    arc_out="dereplicated_results/barrnap/${i}.arc.16S.fa"
-    if [ ! -s "$bac_out" ]; then
+for i in $(cat medium_high_list_updated.txt); do
+	barrnap --trna --outseq dereplicated_results/barrnap/${i%%.fasta}_trna.fasta fasta_files_for_drep/${i} > dereplicated_results/barrnap/${i%%.fasta}_trna.gff --threads 16;
+done
 
-        barrnap --kingdom bac --outseq "$bac_out" fasta_files_for_drep/${i}.fasta
-
-    fi
-
-    if [ ! -s "$arc_out" ]; then
-
-        barrnap --kingdom arc --outseq "$arc_out" fasta_files_for_drep/${i}.fasta
-
-    fi
-
+for i in $(cat medium_high_list_updated.txt); do
+        barrnap --rrna --outseq dereplicated_results/barrnap/${i%%.fasta}_rrna.fasta fasta_files_for_drep/${i} > dereplicated_results/barrnap/${i%%.fasta}_rrna.gff --threads 16;
 done
