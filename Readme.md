@@ -18,15 +18,10 @@ wget https://pure.qub.ac.uk/en/datasets/HoloRxxxx
 ```
 #### Concatenate files for databases
 ```
-### Due to database file size restrictions, we need to concatenate the database files
-# for the custom nonredundant protein BLAST database:
-cat holoR_nonredundant_db.tar.gz* > Protein_holoR_nonredundant_db.tar.gz
-
-# for all genomes:
-cat fasta_files.tar.gz* > Genomes_fasta_files.tar.gz
+### Due to database file sizes, we need to concatenate the database files
 
 # for custom HoloR Kraken2 database:
-cat kraken_db.tar.gz* > HoloR_kraken_db.tar.gz
+cat kraken_db_split_a* > kraken_db.tar.xz
 
 ```
 #### How to run custom DBs
